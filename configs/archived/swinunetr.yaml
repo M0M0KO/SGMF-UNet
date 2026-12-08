@@ -1,0 +1,108 @@
+schema_version: "2.0"
+experiment: {name: swinunetr_nested_cv, protocol_id: SGMF-NCV-2026-01B, evidence_tier: confirmatory_real_clinical}
+seed: 42
+seed_contract:
+  outer_random_state: base_seed
+  inner_random_state_rule: base_seed_plus_outer_fold_plus_one
+  training_run_seed_rule: base_seed_plus_100_times_outer_fold_plus_inner_fold_or_zero_for_refit
+  oof_inference_seed_rule: base_seed_plus_100_times_outer_fold
+data:
+  dataset_id: ISLES2022
+  source_inventory_count: 250
+  modalities: [dwi, adc, flair]
+  spacing: [1.0, 1.0, 1.0]
+  patch_size: [128, 128, 128]
+  outer_folds: 5
+  inner_folds: 4
+  require_original_affine: true
+  semi_synthetic_ratio: 0.0
+model:
+  name: swinunetr
+  in_modalities: 3
+  out_channels: 2
+  deep_supervision: false
+  use_modality_weighting: false
+  use_spatial_guidance: false
+  baseline:
+    feature_size: 48
+    use_checkpoint: true
+    drop_rate: 0.03
+    attn_drop_rate: 0.0
+    dropout_path_rate: 0.0
+training:
+  optimizer: adamw
+  learning_rate: 7.0e-5
+  weight_decay: 3.0e-6
+  warmup_epochs: 3
+  max_epochs: 22
+  early_stopping_patience: 8
+  validation_interval: 1
+  batch_size: 1
+  num_workers: 6
+  amp: true
+  deterministic: true
+  modality_dropout_probability: 0.15
+  selection_metric: dice
+  augmentation:
+    crop_positive: 2
+    crop_negative: 1
+    crop_samples: 1
+    flip_probabilities: [0.5, 0.5, 0.5]
+    rotate90_probability: 0.2
+    rotate90_max_k: 3
+    intensity_scale_factor: 0.1
+    intensity_scale_probability: 0.3
+    intensity_shift_offset: 0.1
+    intensity_shift_probability: 0.3
+    gaussian_noise_std: 0.02
+    gaussian_noise_probability: 0.15
+  loss:
+    dice_weight: 0.65
+    cross_entropy_weight: 0.35
+    focal_tversky_weight: 0.35
+    focal_tversky_alpha: 0.7
+    focal_tversky_beta: 0.3
+    focal_tversky_gamma: 1.33
+    focal_tversky_smooth: 1.0e-5
+    cross_entropy_class_weights: null
+    auxiliary_weights: [0.0, 0.0]
+    guidance_weight: 0.0
+    guidance_scale_weights: [0, 0, 0, 0, 0]
+inference:
+  roi_size: [128, 128, 128]
+  sliding_window_batch_size: 2
+  overlap: 0.5
+  blending: gaussian
+  tta_flips: [0, 1, 2]
+  ensemble_space: logits
+  save_original_space_nifti: true
+  modality_subsets: [[dwi, adc, flair], [dwi, adc], [dwi, flair], [adc, flair], [dwi], [adc], [flair]]
+statistics:
+  bootstrap_samples: 10000
+  bootstrap_seed: 2026
+  confidence_level: 0.95
+  sensitivity_test: paired_wilcoxon
+  wilcoxon_role: sensitivity_only
+  wilcoxon_zero_method: pratt
+  wilcoxon_alternative: two-sided
+  multiple_testing: holm
+  unit_of_analysis: patient
+  empty_mask_policy: field_of_view_diagonal_penalty
+  empty_reference_voxel_recall_policy: zero_when_reference_empty_and_prediction_nonempty
+  lesion_match_iou_threshold: 0.10
+  nsd_tolerance_mm: 1.0
+  small_lesion_threshold_ml: 5.0
+  lesion_connectivity: 6
+  small_lesion_threshold_rule: strict_less_than
+  lesion_matching: maximum_cardinality_bipartite_iou_threshold
+  small_lesion_detection: any_prediction_component_iou_threshold
+  hd95_definition: pooled_bidirectional_surface_distance_95th_percentile
+  assd_definition: mean_of_directed_surface_distance_means
+  reference_model: sgmf_unet
+  primary_comparator: monai_unet
+  primary_metric: dice
+  primary_estimand: mean_patient_level_paired_difference
+  primary_inference: paired_patient_percentile_bootstrap
+  secondary_comparators: [monai_unet, segresnet, swinunetr]
+  secondary_metrics: [dice, hd95_mm, assd_mm, nsd, precision, recall, lesion_precision, lesion_recall, lesion_f1, absolute_volume_error_ml]
+  secondary_exclusions: [[monai_unet, dice]]

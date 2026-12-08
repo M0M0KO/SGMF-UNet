@@ -1,0 +1,132 @@
+{
+  "release": "v0.1.0",
+  "date": "2026-12-08",
+  "protocol_id": "SGMF-NCV-2026-01B",
+  "executed_code_revision": "9babc4222a81ba01d4febb91770d58b9a7bef366",
+  "executed_source_tree_sha256": "f1861971a9818ef658625b024da9a270600830a0a43ad6b79c36f2e016444fd2",
+  "code_archive_sha256": "97a0d1fe98de7d221b6909db267e6973ecfe139813926ea5e69efb082c9477e3",
+  "data_archive_sha256": "dd73e173372abe90d2399cad655e3d83d5cce615f7ad7a390d868319c858e187",
+  "dataset": "https://doi.org/10.5281/zenodo.7153326",
+  "components": [
+    {
+      "destination": "configs/archived/monai_unet.yaml",
+      "source": "Additional_file_3_Supplementary_Code.zip:settings/monai_unet.yaml",
+      "sha256": "13b22fbfe14d1e2f87da6c3108c34c8a8b5f22da045696aa9fb572faaa80e8d2",
+      "change": "none; original configuration retained"
+    },
+    {
+      "destination": "configs/archived/segresnet.yaml",
+      "source": "Additional_file_3_Supplementary_Code.zip:settings/segresnet.yaml",
+      "sha256": "faddd2c0b7c1083a387233c13c03d45c6b07e83874fc0d5f683b87d77c039b69",
+      "change": "none; original configuration retained"
+    },
+    {
+      "destination": "configs/archived/sgmf_unet.yaml",
+      "source": "Additional_file_3_Supplementary_Code.zip:settings/sgmf_unet.yaml",
+      "sha256": "d2ec02b8b19bd27e09ff807e0e65c512d120d1156a36bbaeb1c30240f0b11513",
+      "change": "none; original configuration retained"
+    },
+    {
+      "destination": "configs/archived/swinunetr.yaml",
+      "source": "Additional_file_3_Supplementary_Code.zip:settings/swinunetr.yaml",
+      "sha256": "df8b32ef92a75961b0b605dec24d6c8c1dd127935b4eb13aeb7266c722d9d1c9",
+      "change": "none; original configuration retained"
+    },
+    {
+      "destination": "sgmf_unet/__init__.py",
+      "source": "Additional_file_3_Supplementary_Code.zip:sgmf_unet/__init__.py",
+      "sha256": "d0486496d6281d8db7090971eb7c9f0980202c2a4acd7050fd33d62be440886f",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "sgmf_unet/evaluation.py",
+      "source": "Additional_file_3_Supplementary_Code.zip:sgmf_unet/evaluation.py",
+      "sha256": "49db9d670576df95863ae6cb337c127a1bd2a1b954e7d65c4c85291268b8c869",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "sgmf_unet/losses.py",
+      "source": "Additional_file_3_Supplementary_Code.zip:sgmf_unet/losses.py",
+      "sha256": "41e8a5a01ae96bef2e0d1a0b6b28199eb2734af993c0e0409e013d477541a0cd",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "sgmf_unet/models/__init__.py",
+      "source": "Additional_file_3_Supplementary_Code.zip:sgmf_unet/models/__init__.py",
+      "sha256": "a50232dcccaf733ef937971b9f82ba53d64f3273be9f2f3587d8875355f8980a",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "sgmf_unet/models/blocks.py",
+      "source": "Additional_file_3_Supplementary_Code.zip:sgmf_unet/models/blocks.py",
+      "sha256": "0123cfa2b06aad177d7626f5a52ee305997410516b4207614f536e3950899825",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "sgmf_unet/models/sgmf_unet.py",
+      "source": "Additional_file_3_Supplementary_Code.zip:sgmf_unet/models/sgmf_unet.py",
+      "sha256": "bbb4b785dc50b760ac1d801b429cda80226d998d186d31e5bd425265aa83d27c",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "sgmf_unet/statistics.py",
+      "source": "Additional_file_3_Supplementary_Code.zip:sgmf_unet/statistics.py",
+      "sha256": "34cafa5499f97481c82ca55433a779857f05641c71a65c42e6fef8d4035b683b",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/SGMF_UNet_Full_Modality_Metrics.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:SGMF_UNet_Full_Modality_Metrics.csv",
+      "sha256": "22e08e689deabce8a2f2b86baac0bdc325f49ac400aff37c5c5369e9e48fb115",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:SGMF_UNet_Sequence_Removal_Metrics.csv",
+      "sha256": "eefcb0673fb4b958eba72ca681e41bf21b14d151c87ea83c3833eb7b2fe33a48",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/SGMF_UNet_Outer_Fold_Assignments.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:SGMF_UNet_Outer_Fold_Assignments.csv",
+      "sha256": "c366d79f11ee5d55838ec1b9133af387c250e52ecc012d1b98d3de8b1638fc12",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/SGMF_UNet_Training_Partitions.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:SGMF_UNet_Training_Partitions.csv",
+      "sha256": "86af3848edc7e23fb52e568c3d51d08ca335d687c21be13c8fd6bfd914802f85",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/posthoc/paired_effects.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:posthoc/paired_effects.csv",
+      "sha256": "5172b16cabea5ff32d10eefe6f8cf834f99542e7830785e2bd6355ca4fbf0ca1",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/posthoc/component_patient_counts.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:posthoc/component_patient_counts.csv",
+      "sha256": "8e5b7d1a5988ce1a7291b4d1160484ce10800933769b316a9d1ddb7d9b7906cf",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/posthoc/component_summary.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:posthoc/component_summary.csv",
+      "sha256": "3908194206b707089a0921ec261f1052d83743eded2e0d150587b04270bfb56b",
+      "change": "none; original bytes"
+    },
+    {
+      "destination": "source_tables/posthoc_f1_decomposition/patient_decomposition.csv",
+      "source": "Additional_file_2_Supplementary_Data.zip:posthoc_f1_decomposition/patient_decomposition.csv",
+      "sha256": "c0076ccc900e6dda654e553cfc99b441f654bba32979242f65d7f93a28ffb2f4",
+      "change": "none; original bytes"
+    }
+  ],
+  "full_record_export": {
+    "source": "retained finalized_results.json",
+    "source_sha256": "9d556910fe3838bbee63621b37479f58313967d8503540f2665c5004d28f61e1",
+    "transformation": "whitelisted metric fields only; same record ordering; internal paths and checkpoint records omitted"
+  },
+  "publication_scope": "paper model components, archived configurations, executed-split contract and frozen-result reproduction; not an end-to-end training package"
+}

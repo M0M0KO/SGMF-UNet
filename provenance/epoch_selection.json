@@ -1,0 +1,282 @@
+[
+  {
+    "model": "monai_unet",
+    "outer_fold": 0,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "123a753de0c40d31deb9ca8e2c815ecd8f2545926053d2a77c30c46a91e816eb",
+    "inner_history_sha256": "21b89711ffecc86a005c865c3d918e7e04490776a2e33905c1bf062feae4cff4"
+  },
+  {
+    "model": "monai_unet",
+    "outer_fold": 1,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "12fe0c8d9fb32b23be7c4951d7c1684768e60ebf1bd6d2857ecfb77393446ec6",
+    "inner_history_sha256": "b190f86c576e1dd797d0baf51f62f5b37af4fba4013621e143b552ee798b29b3"
+  },
+  {
+    "model": "monai_unet",
+    "outer_fold": 2,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "6b2c16abf36ac8221afde950a4ea31b70345fb42a27c313d3af776fc237b8528",
+    "inner_history_sha256": "1070d6c22b8d38746fa16416d742afe2469f2d41e22e84e73b9e52393ba010be"
+  },
+  {
+    "model": "monai_unet",
+    "outer_fold": 3,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "864e81a59d547157d51751761acbd26a97738161f7839c4138baae334be3e8df",
+    "inner_history_sha256": "ec412e9c495de09cd979f0864756270a8838aa80ada7879ce437b21680e09135"
+  },
+  {
+    "model": "monai_unet",
+    "outer_fold": 4,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 21,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "35a89d6baa05cee1cfe64cbbe4c3d893d9c0672358ce99acefd4ba59eeee57da",
+    "inner_history_sha256": "8e0cd535c0a26a638f3dc9eacdf09d922537beb0cf612b795f84ab12bab7ae62"
+  },
+  {
+    "model": "segresnet",
+    "outer_fold": 0,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 19,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "83daa29a1caf8cc1deb68496092c37cee240f1e4eb9e47edad3962a24a68d4fc",
+    "inner_history_sha256": "1b8b794113c262206bd40091ef139cdbda64ae8239d1324f42621d9bf050639b"
+  },
+  {
+    "model": "segresnet",
+    "outer_fold": 1,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 18,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "4e950ba22a0a460aa89a967e2bda2494f34fc5edafa7243fba407aeff332fa8c",
+    "inner_history_sha256": "922add8a332623bf5913701fa8c748b207fec25b29faeb46bfa1f588ff72284a"
+  },
+  {
+    "model": "segresnet",
+    "outer_fold": 2,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 21,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "6a9ccff6916a347e045dc47e5a1a0e1c5b48ef564875f2c9f8a611cd0133e33c",
+    "inner_history_sha256": "7de38196de2978283db20261915ed1cf44075db51c4fc24dbe1d6015625adcf8"
+  },
+  {
+    "model": "segresnet",
+    "outer_fold": 3,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 17,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "502f97ea5fca683be03987c44aaad021994da2dbb0382015eacd5a56f964e62a",
+    "inner_history_sha256": "22a5960e74e69f212b09b67ed36eb03ce924bd20d3cd9b6d53b9daaf7a191f75"
+  },
+  {
+    "model": "segresnet",
+    "outer_fold": 4,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 15,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "87d0ce23d8d9f99edf9bed27492c8a427527f33d183bab0f8a83a69fd8a36a55",
+    "inner_history_sha256": "069d165a96845aaa4b70b45c7ffcb2163ab00518df051550341546ab2711220c"
+  },
+  {
+    "model": "sgmf_unet",
+    "outer_fold": 0,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 19,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "97d3c10f36b1ba79148b85dceb927ebd13c33a29727ebd15de1de13df2f7f731",
+    "inner_history_sha256": "d10081bc632ec9e504401be69f6170f2a0a3b6c27dcf35fa32196985bafd7066"
+  },
+  {
+    "model": "sgmf_unet",
+    "outer_fold": 1,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "324fb4e65be1d01b9e5d557dd50952ab5cc4e022c51bfcb66112070ef8408470",
+    "inner_history_sha256": "3eebbdf6d809be94d574aaf9e3471329ed0de0cf51d9c4cec593d0503d095f0a"
+  },
+  {
+    "model": "sgmf_unet",
+    "outer_fold": 2,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 20,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "a9ca5273816170ddce8b765060a17390d0aec7db2f83c3e8c16b736a2b2468c8",
+    "inner_history_sha256": "2f683f112dbe7162b6410f5614ccfc7f3d296282ae85e6ab5a7334b50d460828"
+  },
+  {
+    "model": "sgmf_unet",
+    "outer_fold": 3,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "d96736c03fe96d5e2a7d70f0b279d9ad93c3054c31a02992975478d43fe7a788",
+    "inner_history_sha256": "1e54de2af13ebcb0425822b2ee2d23aa7749eabe0184d1a1d2745f05cee52222"
+  },
+  {
+    "model": "sgmf_unet",
+    "outer_fold": 4,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "65e294712ea2c318d4e9caf7a0d52f5f91bfa3fa7cdbb8a45c7f5c00b90ba121",
+    "inner_history_sha256": "88657e7cd44e3af1477ad21afe3051286042ae72167ca195b66ed2ef728bf34a"
+  },
+  {
+    "model": "swinunetr",
+    "outer_fold": 0,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "0061f1c0d6edefef16151b50447d244a16c033ef7dc767e74e6858ca5a599128",
+    "inner_history_sha256": "be740466c378a4464f91b89d70cb241a1cf0d9409b82fbeca2d9d836f648000a"
+  },
+  {
+    "model": "swinunetr",
+    "outer_fold": 1,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "a13592727c26deabbf4ef6ef7418aab01dee93612c3efa7f39458f485c78a80c",
+    "inner_history_sha256": "9383070ba77ca88f6a2577c94dfef1a4d12673e9a651a26306752e2e037b3e75"
+  },
+  {
+    "model": "swinunetr",
+    "outer_fold": 2,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "642f2e1279fcab8f4a1efb465c0db75602b1e4235a1989f9a6244dadcbe2a1cb",
+    "inner_history_sha256": "f427931356687a1f38fc683db0780462bcc04fc88637f8c0d510be6717583388"
+  },
+  {
+    "model": "swinunetr",
+    "outer_fold": 3,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 17,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "11f7769db6f28ffa160098a74b3fa06f097f888aef70b369ddd8a471d44954cd",
+    "inner_history_sha256": "d02d638779c27fb8eef68797dd3bccafd517359b46f1f0d7509418bb26fc7eee"
+  },
+  {
+    "model": "swinunetr",
+    "outer_fold": 4,
+    "inner_folds": [
+      0
+    ],
+    "refit_epochs": 22,
+    "training_cases": 150,
+    "validation_cases": 50,
+    "refit_cases": 200,
+    "outer_test_consulted": false,
+    "selection_record_sha256": "71835c87ac108bce90ece5c8ccf837b3e769f519f55bf1e6afe2d4d57aa5af54",
+    "inner_history_sha256": "7748083497fbe69a6bc6b630a37b3f60680d8bc7b3219fa243c78afdcb49371a"
+  }
+]

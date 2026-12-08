@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the SGMF-UNet software and accompanying manuscript when using this repository."
+type: software
+title: "SGMF-UNet: spatially guided multimodal feature fusion for ischaemic stroke lesion segmentation"
+version: 0.1.0
+date-released: 2026-12-08
+url: "https://github.com/M0M0KO/SGMF-UNet"
+repository-code: "https://github.com/M0M0KO/SGMF-UNet"
+license: MIT
+# After publication, add preferred-citation with verified journal, DOI and URL.
+authors:
+  - family-names: Nan
+    given-names: Ye
+  - family-names: Li
+    given-names: Yulin
+  - family-names: Gao
+    given-names: Xinyu
+  - family-names: Wang
+    given-names: Kai
+  - family-names: Zhu
+    given-names: Yanping
+  - family-names: Yan
+    given-names: Jiatao
+  - family-names: Lin
+    given-names: Dingyi

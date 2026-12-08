@@ -1,0 +1,50 @@
+{
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 2026,
+  "confidence_level": 0.95,
+  "sensitivity_test": "paired_wilcoxon",
+  "wilcoxon_role": "sensitivity_only",
+  "wilcoxon_zero_method": "pratt",
+  "wilcoxon_alternative": "two-sided",
+  "multiple_testing": "holm",
+  "unit_of_analysis": "patient",
+  "empty_mask_policy": "field_of_view_diagonal_penalty",
+  "empty_reference_voxel_recall_policy": "zero_when_reference_empty_and_prediction_nonempty",
+  "lesion_match_iou_threshold": 0.1,
+  "nsd_tolerance_mm": 1.0,
+  "small_lesion_threshold_ml": 5.0,
+  "lesion_connectivity": 6,
+  "small_lesion_threshold_rule": "strict_less_than",
+  "lesion_matching": "maximum_cardinality_bipartite_iou_threshold",
+  "small_lesion_detection": "any_prediction_component_iou_threshold",
+  "hd95_definition": "pooled_bidirectional_surface_distance_95th_percentile",
+  "assd_definition": "mean_of_directed_surface_distance_means",
+  "reference_model": "sgmf_unet",
+  "primary_comparator": "monai_unet",
+  "primary_metric": "dice",
+  "primary_estimand": "mean_patient_level_paired_difference",
+  "primary_inference": "paired_patient_percentile_bootstrap",
+  "secondary_comparators": [
+    "monai_unet",
+    "segresnet",
+    "swinunetr"
+  ],
+  "secondary_metrics": [
+    "dice",
+    "hd95_mm",
+    "assd_mm",
+    "nsd",
+    "precision",
+    "recall",
+    "lesion_precision",
+    "lesion_recall",
+    "lesion_f1",
+    "absolute_volume_error_ml"
+  ],
+  "secondary_exclusions": [
+    [
+      "monai_unet",
+      "dice"
+    ]
+  ]
+}

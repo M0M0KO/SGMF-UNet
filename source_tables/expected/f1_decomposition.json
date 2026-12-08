@@ -1,0 +1,26 @@
+{
+  "total_f1_difference": {
+    "mean": 0.22215635612734164,
+    "lower": 0.19378894840656763,
+    "upper": 0.2514663955519187,
+    "n_patients": 250
+  },
+  "precision_contribution": {
+    "mean": 0.2199733782485138,
+    "lower": 0.19276402537345919,
+    "upper": 0.24792015035486026,
+    "n_patients": 250
+  },
+  "recall_contribution": {
+    "mean": 0.002182977878827824,
+    "lower": -0.004278859078551125,
+    "upper": 0.008819768120204269,
+    "n_patients": 250
+  },
+  "precision_fraction_of_mean_difference": {
+    "fraction": 0.9901736870514002,
+    "lower": 0.9612088481033394,
+    "upper": 1.0200894935569107,
+    "definition": "ratio of mean precision contribution to mean F1 difference, not mean patient-level fractions"
+  }
+}

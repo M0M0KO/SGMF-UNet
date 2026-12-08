@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sgmf-unet-paper"
+version = "0.1.0"
+description = "SGMF-UNet model components and frozen paper-result reproduction"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = {text = "MIT"}
+authors = [{name = "SGMF-UNet contributors"}]
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = "requirements.txt"}
+
+[tool.setuptools.packages.find]
+include = ["sgmf_unet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

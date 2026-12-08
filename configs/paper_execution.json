@@ -1,0 +1,25 @@
+{
+  "protocol_id": "SGMF-NCV-2026-01B",
+  "outer_folds": 5,
+  "inner_partition_count": 4,
+  "executed_inner_folds": [
+    0
+  ],
+  "training_cases": 150,
+  "validation_cases": 50,
+  "refit_cases": 200,
+  "outer_test_cases": 50,
+  "max_epochs": 22,
+  "early_stopping_patience": 8,
+  "warmup_epochs": 3,
+  "batch_size": 1,
+  "inner_batches_per_epoch": 150,
+  "refit_batches_per_epoch": 200,
+  "outer_split_seed": 42,
+  "inner_split_seed": "43 + outer_fold",
+  "training_seed": "42 + 100 * outer_fold + inner_fold (inner_fold=0)",
+  "refit_and_inference_seed": "42 + 100 * outer_fold",
+  "selection": "earliest maximum inner-validation Dice; refit for that fixed duration",
+  "module_ablations_executed": false,
+  "checkpoint_availability": "original fitted checkpoints are not included"
+}

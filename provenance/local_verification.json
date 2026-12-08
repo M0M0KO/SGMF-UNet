@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-08",
+  "checks_passed": true,
+  "unit_tests": 25,
+  "model_trainable_parameters": 39842462,
+  "model_input": [
+    1,
+    3,
+    32,
+    32,
+    32
+  ],
+  "python": "3.12.4",
+  "packages": {
+    "torch": "2.7.1",
+    "monai": "1.5.2",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "nibabel": "5.4.2",
+    "PyYAML": "6.0.3"
+  },
+  "commands": [
+    {
+      "command": [
+        "python",
+        "scripts/check_release.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "examples/model_smoke.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "scripts/reproduce.py",
+        "--output-root",
+        "<chosen-output-directory>"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "frozen_result_reproduction": {
+    "passed": true,
+    "n_full_records": 1000,
+    "n_subset_records": 1750,
+    "secondary_hypotheses": 29,
+    "n_posthoc_effects": 18,
+    "component_groups": 10,
+    "bootstrap_samples": 10000,
+    "seed": 2026,
+    "scope": "frozen-result reproduction, not training or mask re-evaluation"
+  },
+  "original_workspace_files_unchanged": 101,
+  "training_performed": false,
+  "patient_inference_performed": false
+}

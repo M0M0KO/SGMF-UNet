@@ -1,0 +1,11 @@
+﻿model,subset,n_patients,reference_components_total,predicted_components_total,matched_pairs_total,unmatched_prediction_components_total,unmatched_reference_components_total,small_reference_components_total,small_reference_hits_total,merge_candidates_any_overlap_total,split_candidates_any_overlap_total,merge_candidates_iou_010_total,split_candidates_iou_010_total,reference_components_patient_mean,predicted_components_patient_mean,matched_pairs_patient_mean,unmatched_prediction_components_patient_mean,unmatched_reference_components_patient_mean,small_reference_components_patient_mean,small_reference_hits_patient_mean,merge_candidates_any_overlap_patient_mean,split_candidates_any_overlap_patient_mean,merge_candidates_iou_010_patient_mean,split_candidates_iou_010_patient_mean
+monai_unet,DWI+ADC+FLAIR,250,3095,1182,571,611,2524,2950,442,65,60,10,7,12.38,4.728,2.284,2.444,10.096,11.8,1.768,0.26,0.24,0.04,0.028
+segresnet,DWI+ADC+FLAIR,250,3095,1979,801,1178,2294,2950,692,125,86,29,8,12.38,7.916,3.204,4.712,9.176,11.8,2.768,0.5,0.344,0.116,0.032
+sgmf_unet,ADC,250,3095,2755,288,2467,2807,2950,171,59,65,6,3,12.38,11.02,1.152,9.868,11.228,11.8,0.684,0.236,0.26,0.024,0.012
+sgmf_unet,ADC+FLAIR,250,3095,1310,511,799,2584,2950,386,84,61,14,5,12.38,5.24,2.044,3.196,10.336,11.8,1.544,0.336,0.244,0.056,0.02
+sgmf_unet,DWI,250,3095,3806,1143,2663,1952,2950,1040,129,121,40,18,12.38,15.224,4.572,10.652,7.808,11.8,4.16,0.516,0.484,0.16,0.072
+sgmf_unet,DWI+ADC,250,3095,1866,1136,730,1959,2950,1045,127,89,49,12,12.38,7.464,4.544,2.92,7.836,11.8,4.18,0.508,0.356,0.196,0.048
+sgmf_unet,DWI+ADC+FLAIR,250,3095,1709,1135,574,1960,2950,1029,114,86,36,13,12.38,6.836,4.54,2.296,7.84,11.8,4.116,0.456,0.344,0.144,0.052
+sgmf_unet,DWI+FLAIR,250,3095,1822,1133,689,1962,2950,1037,116,101,45,11,12.38,7.288,4.532,2.756,7.848,11.8,4.148,0.464,0.404,0.18,0.044
+sgmf_unet,FLAIR,250,3095,3056,417,2639,2678,2950,298,91,72,11,4,12.38,12.224,1.668,10.556,10.712,11.8,1.192,0.364,0.288,0.044,0.016
+swinunetr,DWI+ADC+FLAIR,250,3095,2040,1067,973,2028,2950,945,77,145,17,19,12.38,8.16,4.268,3.892,8.112,11.8,3.78,0.308,0.58,0.068,0.076
