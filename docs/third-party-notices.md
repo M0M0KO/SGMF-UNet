@@ -1,5 +1,7 @@
 # Third-party notices
 
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Data](../docs/data-availability.md)
+
 Project software and documentation are licensed under MIT, as stated in the root `LICENSE`. The model/evaluation/statistics component sources are taken from the authors' supplementary code; their original bytes and source hashes are recorded in `provenance/sources.json`.
 
 This repository imports, rather than vendors, PyTorch, MONAI, NumPy, SciPy, NiBabel and PyYAML. These packages retain their own licences and notices. Installing them does not relicense them under this project's MIT licence.
