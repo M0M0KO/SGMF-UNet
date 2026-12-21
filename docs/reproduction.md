@@ -1,4 +1,8 @@
-# Reproduction
+# Reproduction guide
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Data](../docs/data-availability.md)
+
+The workflow recomputes statistics without redrawing the manuscript figures.
 
 ## 1. Payload and split checks
 
@@ -6,7 +10,7 @@
 python scripts/check_release.py
 ```
 
-Checks SHA-256 for the published payload, 250 public case identifiers, five non-overlapping outer test sets, each 150/50 executed inner split and 20 epoch-selection summaries. Expected source hashes are fixed in `provenance/release_manifest.json`.
+Checks the presence of listed files, 250 public case identifiers, five non-overlapping outer test sets, each 150/50 executed inner split and 20 epoch-selection summaries. The release inventory is in `provenance/release_manifest.json`.
 
 ### Executed cross-validation design
 
@@ -50,3 +54,7 @@ The complete local release checks use Python 3.12.4, NumPy 2.5.2, SciPy 1.18.1, 
 ## Re-training and missing weights
 
 No training or inference was launched to prepare this release. The original fitted checkpoints are not provided. A new training run would be a new fit, even if it used the same split and epoch cap. Full historical raw-image preparation, training orchestration and checkpoint recovery are outside this release's executable coverage. Use the exact split tables and `paper_execution.json` when implementing an independent training pipeline; do not train all four planned inner folds and describe it as the original experiment.
+
+## File checks
+
+The public checks use the inventory to locate required files. Archived digests describe the original snapshot. They are not compared with the working copy.

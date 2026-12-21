@@ -1,4 +1,6 @@
-# Methods and execution contract
+# Methods
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Data](../docs/data-availability.md)
 
 ## Network
 
