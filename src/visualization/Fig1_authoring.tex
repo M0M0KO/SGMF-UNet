@@ -1,0 +1,167 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath,amssymb}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\definecolor{ink}{HTML}{223447}
+\definecolor{blue}{HTML}{2874A6}
+\definecolor{teal}{HTML}{147D83}
+\definecolor{orange}{HTML}{C97920}
+\definecolor{violet}{HTML}{765BA7}
+\definecolor{muted}{HTML}{5E6973}
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm, font=\sffamily\fontsize{8}{9.5}\selectfont,
+  text=ink, >=Latex,
+  box/.style={draw=ink!65,rounded corners=.8mm,line width=.55pt,
+    fill=white,align=center,inner sep=1mm},
+  stage/.style={box,draw=orange,fill=orange!7,minimum width=25mm,minimum height=11mm},
+  stem/.style={box,draw=teal,fill=teal!6,minimum width=23mm,minimum height=9mm},
+  dec/.style={box,draw=blue,fill=blue!6,minimum width=24mm,minimum height=9mm},
+  aux/.style={box,draw=violet,dashed,fill=violet!4,minimum width=24mm,minimum height=8mm},
+  flow/.style={->,draw=ink,line width=.65pt},
+  skip/.style={->,draw=blue,line width=.65pt},
+  train/.style={->,draw=violet,dashed,line width=.65pt},
+  control/.style={->,draw=violet,line width=.65pt},
+  head/.style={anchor=west,font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+  label/.style={font=\sffamily\fontsize{7}{8.3}\selectfont,text=muted},
+  operation/.style={box,text width=49mm,minimum height=10mm},
+  smallnote/.style={align=left,font=\sffamily\fontsize{7}{8.6}\selectfont,text=muted}
+]
+
+\node[head] at (-8,65) {(a) Five-scale network};
+\node[label,anchor=east] at (176,65) {All feature maps are three-dimensional};
+\node[box,minimum width=21mm,minimum height=10mm] (input) at (3,19)
+  {DWI, ADC, FLAIR\\masked input $X\odot z$};
+\node[box,draw=violet,minimum width=21mm,minimum height=8mm] (z) at (3,0)
+  {availability $z$\\at least one input};
+\draw[control] (z.north) -- (input.south);
+
+\foreach \s/\xx/\cc/\mm in {1/35/32/12,2/67/64/24,3/99/128/48,4/131/256/80,5/163/384/80}{
+  \node[stage] (f\s) at (\xx,19) {$E_{\s}\to\mathrm{SGMF}_{\s}$\\$c_{\s}=\cc$};
+  \node[stem] (m\s) at (\xx,0) {$M_{\s}^{m}$\\\mm\ channels};
+  \draw[flow,draw=teal] (m\s.north) -- node[right,label] {$\phi_{\s}^{m}$} (f\s.south);
+}
+\draw[flow] (input.east) -- (f1.west);
+\draw[flow,draw=teal] (input.east) -- (19,19) -- (19,0) -- (m1.west);
+\foreach \a/\b in {1/2,2/3,3/4,4/5}{
+  \draw[flow] (f\a.east) -- node[above,label] {$F_{\a}$} (f\b.west);
+  \draw[flow,draw=teal] (m\a.east) -- (m\b.west);
+}
+
+\foreach \s/\xx/\rr in {1/35/1,2/67/2,3/99/4,4/131/8}{
+  \node[dec] (d\s) at (\xx,42) {$D_{\s}$\\$1/\rr$ resolution};
+  \draw[skip] (f\s.north) -- node[right,label] {skip $F_{\s}$} (d\s.south);
+}
+\draw[flow] (f5.north) |- node[pos=.28,right,label] {$F_5$} (d4.east);
+\foreach \a/\b in {4/3,3/2,2/1}{\draw[flow] (d\a.west) -- (d\b.east);}
+\node[box,minimum width=21mm,minimum height=9mm] (out) at (3,42)
+  {segmentation\\logits};
+\draw[flow] (d1.west) -- (out.east);
+\node[aux] (auxhalf) at (67,56) {auxiliary logits\\$1/2$ resolution};
+\node[aux] (auxquarter) at (99,56) {auxiliary logits\\$1/4$ resolution};
+\draw[train] (d2.north) -- (auxhalf.south);
+\draw[train] (d3.north) -- (auxquarter.south);
+\node[smallnote,anchor=west] at (118,57) {Dashed violet arrows:\\training-only branches};
+\node[smallnote,anchor=north west,text width=181mm] at (-8,-8) {
+  $m\in\{\mathrm{DWI},\mathrm{ADC},\mathrm{FLAIR}\}$: three independent modality streams.
+  Stages 2--5 downsample by two; decoder blocks upsample by two.
+  $F_1$--$F_4$ enter the next shared encoder and the matching decoder skip; $F_5$ is the bottleneck.
+};
+
+\draw[ink!20,line width=.5pt] (-8,-20) -- (176,-20);
+\node[head] at (-8,-27) {(b) SGMF at a single scale $s$};
+\node[label,anchor=east] at (176,-27)
+  {$\mathrm{C}$: channel concatenation; $\odot$: elementwise product};
+
+\begin{scope}[
+  module/.style={box,minimum height=9mm,inner sep=.8mm,
+    font=\sffamily\fontsize{8}{9.5}\selectfont},
+  route/.style={->,line width=.7pt,-{Latex[length=1.5mm,width=1.1mm]}},
+  junction/.style={circle,minimum size=.75mm,inner sep=0pt},
+  operator/.style={circle,draw=ink,fill=white,line width=.65pt,
+    minimum size=5mm,inner sep=0pt,font=\fontsize{8}{9.5}\selectfont}
+]
+  \node[smallnote,anchor=west] at (-8,-36) {Shared encoder feature};
+  \node[anchor=west,text=blue] at (-8,-43) {$E_s$};
+  \node[smallnote,anchor=west] at (-8,-76) {Modality features};
+  \node[anchor=west,text=teal] at (-8,-84) {$M_s^m$};
+
+  \node[module,draw=teal,fill=teal!5,text width=16mm] (projectionB) at (13,-84)
+    {Projection\\$\phi_s^m$};
+  \node[module,text width=18mm] (scoreB) at (31,-66)
+    {Score head\\$Q_s^m$};
+  \node[module,draw=teal,fill=teal!5,text width=18mm] (softmaxB) at (57,-66)
+    {Masked\\softmax};
+  \node[module,draw=orange,fill=orange!6,text width=22mm] (guidanceB) at (87,-66)
+    {Guidance\\$\sigma\circ H_s$};
+  \node[module,draw=blue,fill=blue!5,text width=20mm] (gateB) at (116,-66)
+    {Channel gate\\$\sigma\circ R_s$};
+
+  \node[operator] (mixB) at (69,-84) {$\odot$};
+  \node[operator,minimum size=6mm] (sumB) at (80,-84) {$\sum_m$};
+  \node[operator] (productB) at (137,-43) {$\odot$};
+  \node[operator] (concatB) at (151,-43) {$\mathrm{C}$};
+  \node[module,draw=orange,fill=orange!6,text width=9mm] (fuseB) at (161,-43)
+    {Fuse\\$T_s$};
+
+  % Shared-feature path remains continuous through its final gate product.
+  \draw[route,draw=blue] (-1.3,-43) -- (productB.west);
+  \foreach \x/\target in {31/scoreB,87/guidanceB,116/gateB}{
+    \fill[blue] (\x,-43) circle (.38mm);
+    \draw[route,draw=blue] (\x,-43) -- (\target.north);
+  }
+  \draw[route,draw=blue] (productB.east) -- (concatB.west);
+  \node[label,text=blue] at (144,-37.5) {$G_s\odot E_s$};
+  \draw[route] (concatB.east) -- (fuseB.west);
+  \draw[route] (fuseB.east) -- (169.4,-43);
+  \node[anchor=west] at (169.7,-43) {$F_s$};
+
+  % Projected features enter both scoring and weighted aggregation.
+  \draw[route,draw=teal] (-1.3,-84) -- (projectionB.west);
+  \draw[route,draw=teal] (projectionB.east) -- (mixB.west);
+  \fill[teal] (31,-84) circle (.38mm);
+  \draw[route,draw=teal] (31,-84) -- (scoreB.south);
+  \node[label,text=teal] at (26,-80.5) {$P_s^m$};
+  \draw[route] (scoreB.east) -- node[above,label] {$q_s^m$} (softmaxB.west);
+  \node[label] at (57,-55) {availability $z$};
+  \draw[route,draw=teal] (57,-57) -- (softmaxB.north);
+  \draw[route,draw=teal] (softmaxB.east) -- (69,-66) -- (mixB.north);
+  \node[label,text=teal,anchor=west] at (70.8,-76) {$w_s^m$};
+  \draw[route,draw=teal] (mixB.east) -- (sumB.west);
+
+  % Context feeds guidance, gating and the final concatenation.
+  \draw[draw=teal,line width=.7pt] (sumB.east) -- (151,-84);
+  \foreach \x/\target in {87/guidanceB,116/gateB}{
+    \fill[teal] (\x,-84) circle (.38mm);
+    \draw[route,draw=teal] (\x,-84) -- (\target.south);
+  }
+  \draw[route,draw=teal] (151,-84) -- (concatB.south);
+  \node[label,text=teal] at (101,-87.5) {$C_s$};
+  \node[smallnote,anchor=north] at (80,-90) {Weighted context};
+
+  \draw[route] (guidanceB.east) -- (gateB.west);
+  \fill[ink] (102,-66) circle (.38mm);
+  \node[label] at (102,-70) {$A_s$};
+  \draw[route] (gateB.east) -- (137,-66) -- (productB.south);
+  \node[label,anchor=west] at (139,-55) {$G_s$};
+
+  \node[box,draw=violet,dashed,fill=violet!4,text width=19mm,
+    minimum height=7mm,inner sep=.5mm,font=\fontsize{7}{8.3}\selectfont]
+    (supervisionB) at (102,-53) {Guidance loss\\training only};
+  \draw[route,draw=violet,dashed] (102,-66) -- (supervisionB.south);
+\end{scope}
+
+\node[smallnote,anchor=west] at (-8,-98) {
+  $w_s:\ B\!\times\!3\!\times\!D_s\!\times\!H_s\!\times\!W_s$
+  \qquad $A_s:\ B\!\times\!1\!\times\!D_s\!\times\!H_s\!\times\!W_s$
+  \qquad $G_s:\ B\!\times\!c_s\!\times\!D_s\!\times\!H_s\!\times\!W_s$
+};
+\node[smallnote,anchor=north west,text width=181mm] at (-8,-102) {
+  Guidance is supervised at all five scales. The final prediction uses the full-resolution logits;
+  auxiliary logits are training outputs. $B$ is batch size and $c_s$ is the shared feature width.
+};
+
+\end{tikzpicture}
+\end{document}

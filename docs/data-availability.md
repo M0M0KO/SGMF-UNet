@@ -1,11 +1,13 @@
-# Data availability
+# Data sources and access
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Methods](methods.md) · [Figures and analyses](../README.md#figures-and-analyses) · [Reproduction guide](reproduction.md) · **Data sources** · [Downloads](../DOWNLOADS.md)
 
 ## Original dataset
 
 ISLES 2022 public training dataset, version 2.3, Zenodo record 7153326:
 
-- Dataset: https://doi.org/10.5281/zenodo.7153326
-- Dataset paper: https://doi.org/10.1038/s41597-022-01875-5
+- Dataset: <https://doi.org/10.5281/zenodo.7153326>
+- Dataset paper: <https://doi.org/10.1038/s41597-022-01875-5>
 - Provider licence: Creative Commons Attribution 4.0 International.
 - Provider archive MD5: `302ee280373cdd5c190ab763d72a7a50`.
 
@@ -13,9 +15,9 @@ Original MRI and reference masks are obtained from the provider and are not bund
 
 ## Included derived materials
 
-`source_tables/` contains previously exported patient-model scores (1,000 full-input records), sequence-subset scores (1,750 records), public-case outer and executed inner assignments, component-count summaries and the post hoc F1 decomposition. Full-input SGMF records appear in both score files and are not independent repeated observations. Identifiers are public ISLES identifiers.
+[source_tables](../data) contains previously exported patient-model scores (1,000 full-input records), sequence-subset scores (1,750 records), public-case outer and executed inner assignments, component-count summaries and the post hoc F1 decomposition. Full-input SGMF records appear in both score files and are not independent repeated observations. Identifiers are public ISLES identifiers.
 
-`full_records.json` preserves the frozen score order and includes evaluation-status fields needed by the original statistics function. Internal paths, checkpoint records and hospital identity mappings are not included. Provenance records document its whitelist export.
+[full_records.json](../data/reference/full_records.json) preserves the frozen score order and includes evaluation-status fields needed by the original statistics function. Internal paths, checkpoint records and hospital identity mappings are not included. Provenance records document its whitelist export.
 
 Derived masks are not duplicated in this code repository. The manuscript's Additional file 2 contains native-grid predictions together with the corresponding score exports. No original MRI or reference masks are included in that supplementary archive.
 

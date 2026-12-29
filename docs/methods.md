@@ -1,4 +1,8 @@
-# Methods and execution contract
+# Methods
+
+[English](../README.md) · [中文](../README.zh-CN.md) · **Methods** · [Figures and analyses](../README.md#figures-and-analyses) · [Reproduction guide](reproduction.md) · [Data sources](data-availability.md) · [Downloads](../DOWNLOADS.md)
+
+The [case assignments](../data/panels/SGMF_UNet_Training_Partitions.csv) and [execution settings](../configs/paper_execution.json) document the validation design.
 
 ## Network
 

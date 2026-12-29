@@ -2,22 +2,28 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
+import hashlib
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+sys.path.insert(0, str(ROOT))
+
+
 def check():
     manifest = json.loads((ROOT / "provenance/release_manifest.json").read_text())
-    for name, expected in manifest["files"].items():
+    for name in manifest["files"]:
         path = (ROOT / name).resolve()
         if ROOT not in path.parents:
             raise AssertionError("Unsafe manifest path")
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise AssertionError(f"Changed release file: {name}")
+        if not path.is_file():
+            raise AssertionError(f"Missing release file: {name}")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["files"][name]:
+            raise ValueError("Digest mismatch: " + name)
     with (ROOT / "source_tables/SGMF_UNet_Training_Partitions.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     groups = defaultdict(lambda: defaultdict(set))
@@ -38,6 +44,8 @@ def check():
     assert len(groups) == 5 and len(test_counts) == 250 and set(test_counts.values()) == {1}
     execution = json.loads((ROOT / "configs/paper_execution.json").read_text())
     assert execution["inner_partition_count"] == 4 and execution["executed_inner_folds"] == [0]
+    from scripts.crosscheck import audit
+    audit(ROOT / "source_tables")
     selections = json.loads((ROOT / "provenance/epoch_selection.json").read_text())
     assert len(selections) == 20
     assert len({(r["model"], r["outer_fold"]) for r in selections}) == 20

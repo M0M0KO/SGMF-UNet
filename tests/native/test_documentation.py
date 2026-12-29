@@ -17,9 +17,15 @@ class DocumentationTests(unittest.TestCase):
     def test_parallel_section_structure(self):
         en = re.findall(r"^## (.+)$", self.en, re.M)
         zh = re.findall(r"^## (.+)$", self.zh, re.M)
-        self.assertEqual(en, ["Research question", "Main findings", "Quick start", "Reproduction routes",
-                              "Repository layout", "Data", "Citation", "License"])
-        self.assertEqual(zh, ["研究问题", "主要发现", "快速开始", "复现路径", "仓库目录", "数据", "引用", "许可"])
+        self.assertEqual(en, [
+            "Overview", "Main findings", "Getting started", "Figures and analyses",
+            "Reproduction scope", "Repository structure", "Data availability",
+            "Citation", "License", "Contact",
+        ])
+        self.assertEqual(zh, [
+            "研究概述", "主要发现", "快速上手", "图表与分析", "复现范围",
+            "仓库结构", "数据获取", "引用", "许可", "联系与反馈",
+        ])
 
     def test_identical_commands(self):
         self.assertEqual(re.findall(r"```bash\n(.*?)```", self.en, re.S),

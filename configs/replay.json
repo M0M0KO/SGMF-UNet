@@ -1,0 +1,38 @@
+{
+  "prepare": [],
+  "statistics": [
+    "configs/statistics.json",
+    "scripts/check_case_selection.py",
+    "scripts/crosscheck.py",
+    "scripts/reproduce.py",
+    "sgmf_unet/__init__.py",
+    "sgmf_unet/models/__init__.py",
+    "sgmf_unet/models/blocks.py",
+    "sgmf_unet/models/sgmf_unet.py",
+    "sgmf_unet/statistics.py",
+    "source_tables/SGMF_UNet_Full_Modality_Metrics.csv",
+    "source_tables/SGMF_UNet_Outer_Fold_Assignments.csv",
+    "source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv",
+    "source_tables/SGMF_UNet_Training_Partitions.csv",
+    "source_tables/expected/confirmatory_statistics.json",
+    "source_tables/expected/f1_decomposition.json",
+    "source_tables/expected/posthoc_paired_effects.json",
+    "source_tables/full_records.json",
+    "source_tables/posthoc/component_patient_counts.csv",
+    "source_tables/posthoc/component_summary.csv"
+  ],
+  "figures": [
+    "scripts/crosscheck.py",
+    "scripts/plot_removal.py",
+    "sgmf_unet/__init__.py",
+    "sgmf_unet/models/__init__.py",
+    "sgmf_unet/models/blocks.py",
+    "sgmf_unet/models/sgmf_unet.py",
+    "sgmf_unet/statistics.py",
+    "source_tables/SGMF_UNet_Full_Modality_Metrics.csv",
+    "source_tables/SGMF_UNet_Outer_Fold_Assignments.csv",
+    "source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv",
+    "source_tables/SGMF_UNet_Training_Partitions.csv",
+    "source_tables/full_records.json"
+  ]
+}

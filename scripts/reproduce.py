@@ -127,6 +127,8 @@ def component_counts():
 
 
 def reproduce(output):
+    from scripts.crosscheck import audit
+    audit(ROOT / "source_tables")
     output = Path(output).resolve()
     if output == ROOT or ROOT / "source_tables" in [output, *output.parents]:
         raise ValueError("Choose an output directory outside source_tables")

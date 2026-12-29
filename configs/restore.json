@@ -1,0 +1,903 @@
+{
+ ".gitattributes": [
+  [
+   0,
+   0,
+   [
+    "# Preserve frozen component and source-table bytes on every platform.\n"
+   ]
+  ]
+ ],
+ ".github/workflows/checks.yml": [
+  [
+   19,
+   20,
+   []
+  ],
+  [
+   21,
+   22,
+   []
+  ],
+  [
+   23,
+   24,
+   []
+  ],
+  [
+   25,
+   26,
+   []
+  ],
+  [
+   27,
+   28,
+   []
+  ]
+ ],
+ "DOWNLOADS.md": [
+  [
+   4,
+   5,
+   [
+    "Use the tagged archive to keep the software version fixed. Choose the main branch for the latest documentation.\n"
+   ]
+  ],
+  [
+   6,
+   7,
+   [
+    "| Download or reference | Contents |\n"
+   ]
+  ],
+  [
+   8,
+   21,
+   [
+    "| [v0.1.0](https://github.com/M0M0KO/SGMF-UNet/releases/tag/v0.1.0) | Release notes and source archives · 发布说明与源码压缩包 |\n",
+    "| [Source ZIP · v0.1.0](https://github.com/M0M0KO/SGMF-UNet/archive/refs/tags/v0.1.0.zip) | Model components, case partitions and saved segmentation scores · 模型组件、病例划分和分割评分 |\n",
+    "| [Current ZIP](https://github.com/M0M0KO/SGMF-UNet/archive/refs/heads/main.zip) | Current files on the main branch, including the latest guides · 主分支当前文件及最新说明 |\n"
+   ]
+  ],
+  [
+   23,
+   25,
+   [
+    "| [Source tables](source_tables/) | 源表 · [source_tables](source_tables/) |\n",
+    "| [File inventory](provenance/release_manifest.json) | 文件清单 · [provenance/release_manifest.json](provenance/release_manifest.json) |\n"
+   ]
+  ]
+ ],
+ "README.md": [
+  [
+   3,
+   6,
+   [
+    "[![Release](https://img.shields.io/github/v/release/M0M0KO/SGMF-UNet?style=flat)](https://github.com/M0M0KO/SGMF-UNet/releases)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "**Reading the results** · Read the overlap and detection results together. Dice measures how closely two masks overlap. The component count asks how many separate lesions the prediction reaches.\n"
+   ]
+  ],
+  [
+   28,
+   31,
+   [
+    "**Source data** · [Overlap](source_tables/SGMF_UNet_Full_Modality_Metrics.csv) · [Sequence removal](source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) · [Lesion components](source_tables/posthoc/component_summary.csv)\n"
+   ]
+  ],
+  [
+   38,
+   39,
+   [
+    "Each patient contributes one held-out prediction per model. Pooled component counts and patient-averaged precision/recall are different summaries.\n"
+   ]
+  ],
+  [
+   42,
+   45,
+   [
+    "Run from the repository root. See the [workflow and scope](docs/replay.md).\n"
+   ]
+  ],
+  [
+   48,
+   50,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "Rebuild the confirmatory tests, 29 secondary hypotheses with Holm adjustment, 18 exploratory effects and 10 component groups. Paired bootstrap with 10,000 draws and seed 2026. Redraw Figure 2 and verify the two Figure 3 ranks without reconstructing images.\n",
+    "\n",
+    "### Environment and commands\n",
+    "\n",
+    "Run these commands from the repository root with Python 3.11 or 3.12.\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install -r requirements.txt\n",
+    "python scripts/check_release.py\n",
+    "python scripts/reproduce.py --output-root outputs/reproduction\n"
+   ]
+  ],
+  [
+   54,
+   55,
+   [
+    "Recomputed statistics and `verification.json` are written to `outputs/reproduction/`. Run the model example and software tests separately.\n",
+    "\n",
+    "```bash\n",
+    "python examples/model_smoke.py\n",
+    "python -m unittest discover -s tests -v\n",
+    "```\n",
+    "\n",
+    "The model example uses random inputs and randomly initialised weights, checking output shapes, availability masking and **39,842,462** trainable parameters. Recorded training dependencies and the separate release-check environment are described in the [reproduction guide](docs/reproduction.md).\n",
+    "\n",
+    "[Release checks](https://github.com/M0M0KO/SGMF-UNet/actions/workflows/checks.yml) · [Verification dependencies](environment/verification-requirements.txt)\n"
+   ]
+  ],
+  [
+   58,
+   59,
+   [
+    "The quantitative preview is an independent redraw. Architecture sources are listed separately. Use python run.py verify to check score grids, fold assignments and patient identities without fitting.\n"
+   ]
+  ],
+  [
+   61,
+   62,
+   [
+    "python run.py reproduce\n"
+   ]
+  ],
+  [
+   63,
+   65,
+   []
+  ],
+  [
+   70,
+   73,
+   [
+    "| Figure 1 | Multiscale fusion architecture | [Panel data](docs/panel-guide.md#figure-1) | Unavailable |\n",
+    "| [Figure 2](figures/sequence.png) | Dice loss by retained sequences | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](scripts/plot_removal.py) |\n",
+    "| Figure 3 | Case selection and component examples | [Panel data](docs/panel-guide.md#figure-3) | [Rank check](scripts/check_case_selection.py) |\n",
+    "| Figure S1 | Fusion and auxiliary supervision | [Panel data](docs/panel-guide.md#figure-s1) | Unavailable |\n",
+    "\n",
+    "### Analysis details\n",
+    "\n",
+    "The scripts recalculate statistics from saved scores. The manuscript artwork is separate.\n",
+    "\n",
+    "| Figure or analysis | Comparison | Code and sources |\n",
+    "| --- | --- | --- |\n",
+    "| Overlap | Compare paired Dice scores | [reproduce.py](scripts/reproduce.py) · [SGMF_UNet_Full_Modality_Metrics.csv](source_tables/SGMF_UNet_Full_Modality_Metrics.csv) |\n",
+    "| Sequence removal | Score different input sequences | [reproduce.py](scripts/reproduce.py) · [SGMF_UNet_Sequence_Removal_Metrics.csv](source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) |\n",
+    "| Lesion detection | Count lesions by component size | [component_patient_counts.csv](source_tables/posthoc/component_patient_counts.csv) · [component_summary.csv](source_tables/posthoc/component_summary.csv) |\n",
+    "| Case splits | Check for overlap between training and test cases | [check_release.py](scripts/check_release.py) · [SGMF_UNet_Training_Partitions.csv](source_tables/SGMF_UNet_Training_Partitions.csv) |\n"
+   ]
+  ],
+  [
+   78,
+   81,
+   [
+    "| L1 · Redraw | Figure 2 redraw | Matplotlib 3.6+ |\n",
+    "| L2 · Recalculate | 250 paired cases and frozen scores | No segmentation inference |\n",
+    "| L3 · Rerun | Network and scoring code | Authorized images and masks |\n"
+   ]
+  ],
+  [
+   82,
+   83,
+   [
+    "### Evidence and limits\n"
+   ]
+  ],
+  [
+   84,
+   85,
+   [
+    "| Analysis | Inputs | Outputs |\n",
+    "| --- | --- | --- |\n",
+    "| Frozen scores | Saved patient-model scores and component counts | Bootstrap summaries, the original 29-test secondary family, post hoc paired effects and F1 decomposition |\n",
+    "| Model checks | Generated tensors and the published-width model | Tensor shapes, availability masking and software tests |\n",
+    "| Mask scoring | User-supplied same-grid binary predictions and reference masks | Original overlap, boundary and component metrics |\n",
+    "\n",
+    "The score route uses fixed predictions without training or inference. Rescoring requires authorised prediction and reference masks on the same native grid. Keep these files in controlled storage. Original fitted checkpoints and a one-command historical preprocessing/training pipeline are not included. Longer-budget weights are not substitutes for the fitted models that produced these scores. See [reproduction coverage](docs/reproduction.md).\n",
+    "\n",
+    "[Methods](docs/methods.md) · [Reproduction guide](docs/reproduction.md) · [Data sources](docs/data-availability.md) · [Downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   88,
+   88,
+   [
+    "[Runner](run.py) · [Input plan](configs/replay.json) · [Software checks](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   90,
+   101,
+   [
+    "| [sgmf_unet](sgmf_unet/) | Model, loss, evaluation and statistical components |\n",
+    "| [scripts](scripts/) | Release checks and frozen-result reproduction |\n",
+    "| [configs](configs/) | Archived settings and actual paper-execution contract |\n",
+    "| [source_tables](source_tables/) | Frozen patient scores, public-case splits and component counts |\n",
+    "| [provenance](provenance/) | Source records, 20 epoch-selection summaries and payload manifest |\n",
+    "| [docs](docs/) | Methods, reproduction, data access and third-party notices |\n",
+    "| [examples](examples/) | Random-input model check |\n",
+    "| [tests](tests/) | Software and execution-contract checks |\n",
+    "| [environment](environment/) | Recorded training dependencies and release-check environment |\n"
+   ]
+  ],
+  [
+   106,
+   107,
+   [
+    "[Source code](https://github.com/M0M0KO/SGMF-UNet/archive/refs/tags/v0.1.0.zip) · [All downloads](DOWNLOADS.md)\n",
+    "\n",
+    "The [file inventory](https://github.com/M0M0KO/SGMF-UNet/blob/v0.1.0/provenance/release_manifest.json) records the [original tagged snapshot](https://github.com/M0M0KO/SGMF-UNet/tree/v0.1.0).\n"
+   ]
+  ],
+  [
+   110,
+   111,
+   [
+    "Include the [version or commit](docs/replay.md#version-history) you used alongside the metadata in [CITATION.cff](CITATION.cff).\n"
+   ]
+  ],
+  [
+   112,
+   113,
+   [
+    "Ye Nan, Yulin Li, Xinyu Gao, Kai Wang, Yanping Zhu, Jiatao Yan and Dingyi Lin. *SGMF-UNet: spatially guided multimodal feature fusion for ischaemic stroke lesion segmentation*.\n",
+    "\n",
+    "For the software, cite the version you used, such as [v0.1.0](https://github.com/M0M0KO/SGMF-UNet/releases/tag/v0.1.0), or give the exact commit. See [CITATION.cff](CITATION.cff) for the software citation. Specify the software version you used. Include the article DOI when available.\n"
+   ]
+  ],
+  [
+   116,
+   117,
+   [
+    "[Terms for derived data and third-party materials](docs/replay.md#data-reuse)\n",
+    "\n",
+    "Code and project documentation are released under the [MIT License](LICENSE). Original ISLES materials retain their provider's CC BY 4.0 terms. The software licence does not grant rights to those materials. See [third-party notices](docs/third-party-notices.md).\n"
+   ]
+  ],
+  [
+   120,
+   121,
+   [
+    "For questions about reproduction, please [open an issue](https://github.com/M0M0KO/SGMF-UNet/issues) with the version, command and output.\n"
+   ]
+  ]
+ ],
+ "README.zh-CN.md": [
+  [
+   3,
+   6,
+   [
+    "[![Release](https://img.shields.io/github/v/release/M0M0KO/SGMF-UNet?style=flat)](https://github.com/M0M0KO/SGMF-UNet/releases)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "**怎样读结果** · 先看预测掩膜与参考掩膜的重叠程度，再看预测命中了多少个独立的病灶组件。两项指标回答不同的问题。\n"
+   ]
+  ],
+  [
+   28,
+   29,
+   [
+    "**源数据** · [掩膜重叠](source_tables/SGMF_UNet_Full_Modality_Metrics.csv) · [移除序列](source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) · [病灶组件](source_tables/posthoc/component_summary.csv)\n"
+   ]
+  ],
+  [
+   30,
+   33,
+   [
+    "| 研究问题 | 怎样比较 | 结果及适用范围 |\n"
+   ]
+  ],
+  [
+   38,
+   39,
+   [
+    "每位患者为每个模型贡献一次留出预测。跨患者池化的组件计数与患者平均精确率／召回率是不同的汇总方式。\n"
+   ]
+  ],
+  [
+   42,
+   45,
+   [
+    "在仓库根目录运行，详见[运行说明与适用范围](docs/replay.md)。\n"
+   ]
+  ],
+  [
+   48,
+   50,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "复算验证性检验、29 项 Holm 校正、18 项探索性效应和 10 组连通域统计。配对自助抽样 10,000 次，种子 2026。重绘图 2，核验图 3 两个排名，不生成病例图。\n",
+    "\n",
+    "### 环境与命令\n",
+    "\n",
+    "请使用 Python 3.11 或 3.12，在仓库根目录运行以下命令。\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install -r requirements.txt\n",
+    "python scripts/check_release.py\n",
+    "python scripts/reproduce.py --output-root outputs/reproduction\n"
+   ]
+  ],
+  [
+   54,
+   55,
+   [
+    "重新计算的统计结果和 `verification.json` 写入 `outputs/reproduction/`。以下命令单独检查模型和软件实现。\n",
+    "\n",
+    "```bash\n",
+    "python examples/model_smoke.py\n",
+    "python -m unittest discover -s tests -v\n",
+    "```\n",
+    "\n",
+    "模型示例使用随机输入和随机初始化权重，检查输出形状、可用序列掩蔽及 **39,842,462** 个可训练参数。历史训练依赖和独立的发布核查环境见[复现说明](docs/reproduction.md)。\n",
+    "\n",
+    "[发布检查](https://github.com/M0M0KO/SGMF-UNet/actions/workflows/checks.yml) · [核验依赖](environment/verification-requirements.txt)\n"
+   ]
+  ],
+  [
+   58,
+   59,
+   [
+    "定量预览为独立重绘，架构实现另列。使用 python run.py verify 核验评分组合、外折分配及患者对应，不启动拟合。\n"
+   ]
+  ],
+  [
+   61,
+   62,
+   [
+    "python run.py reproduce\n"
+   ]
+  ],
+  [
+   63,
+   65,
+   []
+  ],
+  [
+   70,
+   73,
+   [
+    "| 图 1 | 多尺度融合架构 | [面板数据](docs/panel-guide.zh-CN.md#图-1) | 未提供 |\n",
+    "| [图 2](figures/sequence.png) | 保留序列与 Dice 降幅 | [面板数据](docs/panel-guide.zh-CN.md#图-2) | [绘图脚本](scripts/plot_removal.py) |\n",
+    "| 图 3 | 病例选择与连通域示例 | [面板数据](docs/panel-guide.zh-CN.md#图-3) | [排名核验](scripts/check_case_selection.py) |\n",
+    "| 图 S1 | 融合与辅助监督 | [面板数据](docs/panel-guide.zh-CN.md#图-s1) | 未提供 |\n",
+    "\n",
+    "### 分析细节\n",
+    "\n",
+    "脚本从已保存的评分复算统计量。论文原图需另行获取。\n",
+    "\n",
+    "| 图表或分析 | 怎样比较 | 代码与依据 |\n",
+    "| --- | --- | --- |\n",
+    "| 掩膜重叠 | 比较配对 Dice 评分 | [reproduce.py](scripts/reproduce.py) · [SGMF_UNet_Full_Modality_Metrics.csv](source_tables/SGMF_UNet_Full_Modality_Metrics.csv) |\n",
+    "| 序列移除 | 对照不同序列组合 | [reproduce.py](scripts/reproduce.py) · [SGMF_UNet_Sequence_Removal_Metrics.csv](source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) |\n",
+    "| 病灶检出 | 按病灶组件大小统计命中数 | [component_patient_counts.csv](source_tables/posthoc/component_patient_counts.csv) · [component_summary.csv](source_tables/posthoc/component_summary.csv) |\n",
+    "| 病例划分 | 检查训练与测试病例是否重叠 | [check_release.py](scripts/check_release.py) · [SGMF_UNet_Training_Partitions.csv](source_tables/SGMF_UNet_Training_Partitions.csv) |\n"
+   ]
+  ],
+  [
+   76,
+   77,
+   [
+    "| 复现任务 | 已含材料 | 额外要求 |\n"
+   ]
+  ],
+  [
+   78,
+   81,
+   [
+    "| L1 · 重绘 | 图 2 重绘 | Matplotlib 3.6+ |\n",
+    "| L2 · 复算 | 250 例配对与冻结评分 | 不含掩膜推理 |\n",
+    "| L3 · 重跑 | 网络与评分代码 | 获准影像与掩膜 |\n"
+   ]
+  ],
+  [
+   82,
+   83,
+   [
+    "### 依据与限制\n"
+   ]
+  ],
+  [
+   84,
+   85,
+   [
+    "| 分析 | 输入 | 输出 |\n",
+    "| --- | --- | --- |\n",
+    "| 冻结评分 | 保存的患者–模型评分与组件计数 | Bootstrap 汇总、原有 29 项次要检验家族、事后配对效应和 F1 分解 |\n",
+    "| 模型检查 | 生成张量与论文通道宽度的模型 | 张量形状、可用序列掩蔽和软件测试 |\n",
+    "| 掩膜评分 | 自行提供的同网格二值预测及参考掩膜 | 原始重叠、边界和组件指标 |\n",
+    "\n",
+    "评分路径使用固定预测，不训练模型、不重新推理。重新评分需获准使用同一原始网格上的预测掩膜与参考掩膜。请在受控目录中处理这些文件。本仓库未提供原始拟合检查点，也未提供历史预处理／训练的一键流程。更长训练预算的权重不能替代产生这些评分的拟合模型。详见[复现范围](docs/reproduction.md)。\n",
+    "\n",
+    "[研究方法](docs/methods.md) · [复现说明](docs/reproduction.md) · [数据来源](docs/data-availability.md) · [下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   88,
+   88,
+   [
+    "[运行入口](run.py) · [依赖与输入](configs/replay.json) · [软件检查](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   90,
+   101,
+   [
+    "| [sgmf_unet](sgmf_unet/) | 模型、损失、评价和统计组件 |\n",
+    "| [scripts](scripts/) | 发布检查与冻结结果复核 |\n",
+    "| [configs](configs/) | 归档设置与论文实际执行约定 |\n",
+    "| [source_tables](source_tables/) | 冻结患者评分、公开病例划分与组件计数 |\n",
+    "| [provenance](provenance/) | 来源记录、20 份轮数选择汇总与文件清单 |\n",
+    "| [docs](docs/) | 方法、复现、数据访问和第三方说明 |\n",
+    "| [examples](examples/) | 随机输入模型检查 |\n",
+    "| [tests](tests/) | 软件与执行约定检查 |\n",
+    "| [environment](environment/) | 历史训练依赖与发布核查环境 |\n"
+   ]
+  ],
+  [
+   106,
+   107,
+   [
+    "[源码](https://github.com/M0M0KO/SGMF-UNet/archive/refs/tags/v0.1.0.zip) · [全部下载](DOWNLOADS.md)\n",
+    "\n",
+    "[文件清单](https://github.com/M0M0KO/SGMF-UNet/blob/v0.1.0/provenance/release_manifest.json)记录了[原始发布快照](https://github.com/M0M0KO/SGMF-UNet/tree/v0.1.0)中的文件。\n"
+   ]
+  ],
+  [
+   110,
+   111,
+   [
+    "请在 [CITATION.cff](CITATION.cff) 所列信息之外注明实际使用的[版本或提交号](docs/replay.md#version-history)。\n"
+   ]
+  ],
+  [
+   112,
+   113,
+   [
+    "Ye Nan, Yulin Li, Xinyu Gao, Kai Wang, Yanping Zhu, Jiatao Yan and Dingyi Lin. *SGMF-UNet: spatially guided multimodal feature fusion for ischaemic stroke lesion segmentation*.\n",
+    "\n",
+    "引用软件时，请注明所用版本，如 [v0.1.0](https://github.com/M0M0KO/SGMF-UNet/releases/tag/v0.1.0)，或给出具体提交。 软件引用信息见 [CITATION.cff](CITATION.cff)。 请注明实际使用的软件版本。如有论文 DOI，请一并引用。\n"
+   ]
+  ],
+  [
+   116,
+   117,
+   [
+    "[衍生数据与第三方材料的适用条款](docs/replay.md#data-reuse)\n",
+    "\n",
+    "代码和项目文档采用 [MIT 许可证](LICENSE)。原始 ISLES 材料保留提供方的 CC BY 4.0 条款。软件许可不授予这些材料的使用权。详见[第三方说明](docs/third-party-notices.md)。\n"
+   ]
+  ],
+  [
+   120,
+   121,
+   [
+    "如有复现问题，请在 [Issues](https://github.com/M0M0KO/SGMF-UNet/issues) 中注明所用版本、运行命令和输出。\n"
+   ]
+  ]
+ ],
+ "docs/data-availability.md": [
+  [
+   17,
+   18,
+   [
+    "[source_tables](../source_tables) contains previously exported patient-model scores (1,000 full-input records), sequence-subset scores (1,750 records), public-case outer and executed inner assignments, component-count summaries and the post hoc F1 decomposition. Full-input SGMF records appear in both score files and are not independent repeated observations. Identifiers are public ISLES identifiers.\n"
+   ]
+  ],
+  [
+   19,
+   20,
+   [
+    "[full_records.json](../source_tables/full_records.json) preserves the frozen score order and includes evaluation-status fields needed by the original statistics function. Internal paths, checkpoint records and hospital identity mappings are not included. Provenance records document its whitelist export.\n"
+   ]
+  ]
+ ],
+ "docs/methods.md": [
+  [
+   4,
+   5,
+   [
+    "The [case assignments](../source_tables/SGMF_UNet_Training_Partitions.csv) and [execution settings](../configs/paper_execution.json) document the validation design.\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.md": [
+  [
+   4,
+   6,
+   [
+    "The quantitative preview is an independent redraw. Architecture sources are listed separately. Use python run.py verify to check score grids, fold assignments and patient identities without fitting.\n"
+   ]
+  ],
+  [
+   9,
+   11,
+   []
+  ],
+  [
+   13,
+   14,
+   [
+    "Architecture reference only. No editable artwork.\n"
+   ]
+  ],
+  [
+   15,
+   16,
+   [
+    "[sgmf_unet.py](../sgmf_unet/models/sgmf_unet.py) · [blocks.py](../sgmf_unet/models/blocks.py)\n"
+   ]
+  ],
+  [
+   19,
+   21,
+   [
+    "| 1a | Encoder and decoder, architecture only | — | [sgmf_unet.py](../sgmf_unet/models/sgmf_unet.py) |\n",
+    "| 1b | Masked fusion and spatial gate, architecture only | — | [sgmf_unet.py](../sgmf_unet/models/sgmf_unet.py) |\n"
+   ]
+  ],
+  [
+   23,
+   25,
+   []
+  ],
+  [
+   30,
+   31,
+   [
+    "[SGMF_UNet_Sequence_Removal_Metrics.csv](../source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) · [SGMF_UNet_Outer_Fold_Assignments.csv](../source_tables/SGMF_UNet_Outer_Fold_Assignments.csv)\n"
+   ]
+  ],
+  [
+   32,
+   33,
+   [
+    "[plot_removal.py](../scripts/plot_removal.py)\n"
+   ]
+  ],
+  [
+   36,
+   37,
+   [
+    "| 2 | Complete minus reduced Dice, six paired contrasts | [SGMF_UNet_Sequence_Removal_Metrics.csv](../source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) · [SGMF_UNet_Outer_Fold_Assignments.csv](../source_tables/SGMF_UNet_Outer_Fold_Assignments.csv) | [effects()](../scripts/plot_removal.py#L17) |\n"
+   ]
+  ],
+  [
+   40,
+   42,
+   []
+  ],
+  [
+   44,
+   45,
+   [
+    "[Full input](../source_tables/SGMF_UNet_Full_Modality_Metrics.csv)\n"
+   ]
+  ],
+  [
+   48,
+   52,
+   [
+    "| 3a | Zero-based rank 125, full-input Dice only | [SGMF_UNet_Full_Modality_Metrics.csv](../source_tables/SGMF_UNet_Full_Modality_Metrics.csv) | [check()](../scripts/check_case_selection.py#L6) |\n",
+    "| 3b | Zero-based rank 25, full-input Dice only | [SGMF_UNet_Full_Modality_Metrics.csv](../source_tables/SGMF_UNet_Full_Modality_Metrics.csv) | [check()](../scripts/check_case_selection.py#L6) |\n",
+    "| 3c | Detected component below 0.5 mL, masks required | — | — |\n",
+    "| 3d | Missed component below 5 mL, masks required | — | — |\n"
+   ]
+  ],
+  [
+   53,
+   54,
+   [
+    "## Figure S1\n"
+   ]
+  ],
+  [
+   59,
+   60,
+   [
+    "[blocks.py](../sgmf_unet/models/blocks.py) · [losses.py](../sgmf_unet/losses.py)\n"
+   ]
+  ],
+  [
+   63,
+   81,
+   [
+    "| S1 | Auxiliary supervision, implementation only | — | [losses.py](../sgmf_unet/losses.py) |\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.zh-CN.md": [
+  [
+   4,
+   8,
+   [
+    "定量预览为独立重绘，架构实现另列。使用 python run.py verify 核验评分组合、外折分配及患者对应，不启动拟合。\n"
+   ]
+  ],
+  [
+   11,
+   13,
+   []
+  ],
+  [
+   15,
+   16,
+   [
+    "仅提供架构实现，未附可编辑原图。\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "[sgmf_unet.py](../sgmf_unet/models/sgmf_unet.py) · [blocks.py](../sgmf_unet/models/blocks.py)\n"
+   ]
+  ],
+  [
+   21,
+   25,
+   [
+    "| 1a | 编码器和解码器，仅实现 · Encoder and decoder, architecture only | — | [sgmf_unet.py](../sgmf_unet/models/sgmf_unet.py) |\n",
+    "| 1b | 掩码融合和门控，仅实现 · Masked fusion and spatial gate, architecture only | — | [sgmf_unet.py](../sgmf_unet/models/sgmf_unet.py) |\n"
+   ]
+  ],
+  [
+   27,
+   29,
+   []
+  ],
+  [
+   34,
+   35,
+   [
+    "[SGMF_UNet_Sequence_Removal_Metrics.csv](../source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) · [SGMF_UNet_Outer_Fold_Assignments.csv](../source_tables/SGMF_UNet_Outer_Fold_Assignments.csv)\n"
+   ]
+  ],
+  [
+   36,
+   37,
+   [
+    "[plot_removal.py](../scripts/plot_removal.py)\n"
+   ]
+  ],
+  [
+   40,
+   43,
+   [
+    "| 2 | 完整减删减输入，六组配对 · Complete minus reduced Dice, six paired contrasts | [SGMF_UNet_Sequence_Removal_Metrics.csv](../source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) · [SGMF_UNet_Outer_Fold_Assignments.csv](../source_tables/SGMF_UNet_Outer_Fold_Assignments.csv) | [effects()](../scripts/plot_removal.py#L17) |\n"
+   ]
+  ],
+  [
+   46,
+   48,
+   []
+  ],
+  [
+   50,
+   51,
+   [
+    "[Full input](../source_tables/SGMF_UNet_Full_Modality_Metrics.csv)\n"
+   ]
+  ],
+  [
+   54,
+   58,
+   [
+    "| 3a | 完整输入排名 125，仅选例 · Zero-based rank 125, full-input Dice only | [SGMF_UNet_Full_Modality_Metrics.csv](../source_tables/SGMF_UNet_Full_Modality_Metrics.csv) | [check()](../scripts/check_case_selection.py#L6) |\n",
+    "| 3b | 完整输入排名 25，仅选例 · Zero-based rank 25, full-input Dice only | [SGMF_UNet_Full_Modality_Metrics.csv](../source_tables/SGMF_UNet_Full_Modality_Metrics.csv) | [check()](../scripts/check_case_selection.py#L6) |\n",
+    "| 3c | 需掩码，检出病灶 · Detected component below 0.5 mL, masks required | — | — |\n",
+    "| 3d | 需掩码，漏检病灶 · Missed component below 5 mL, masks required | — | — |\n"
+   ]
+  ],
+  [
+   59,
+   62,
+   [
+    "## 图 S1\n"
+   ]
+  ],
+  [
+   67,
+   68,
+   [
+    "[blocks.py](../sgmf_unet/models/blocks.py) · [losses.py](../sgmf_unet/losses.py)\n"
+   ]
+  ],
+  [
+   71,
+   89,
+   [
+    "| S1 | 辅助监督，仅实现 · Auxiliary supervision, implementation only | — | [losses.py](../sgmf_unet/losses.py) |\n"
+   ]
+  ]
+ ],
+ "docs/replay.md": [
+  [
+   15,
+   16,
+   [
+    "[run.py](../run.py) prints the output directory. Use `python -B run.py reproduce --out outputs/check` for the combined check and `python -B run.py prepare` to export the [input plan](../configs/replay.json). The [manifest](../MANIFEST.csv) records byte counts and SHA-256 for tracked files except itself. Use the original bytes from the commit ZIP. Verification covers listed files. Each standalone analysis checks its own dependencies.\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "在仓库根目录使用独立环境。verify 校验清单，statistics 核查统计，figures 绘图，reproduce 合并执行，prepare 导出依赖清单。输出目录须为新目录。单独复算与绘图不要求说明文件保持原样。\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[Snapshot before the replay update](https://github.com/M0M0KO/SGMF-UNet/tree/eee3e5206eb69a22f7a79f098a6d48523ae7affc) · [ZIP](https://github.com/M0M0KO/SGMF-UNet/archive/eee3e5206eb69a22f7a79f098a6d48523ae7affc.zip)\n"
+   ]
+  ],
+  [
+   35,
+   36,
+   [
+    "[Original v0.1.0](https://github.com/M0M0KO/SGMF-UNet/tree/896452590d3858fae98f67bf1e20d208f567ab8e) · [Release](https://github.com/M0M0KO/SGMF-UNet/releases/tag/v0.1.0)\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "For an earlier study version, use the exact revision cited by the authors. The pre-update snapshot identifies the previous repository state only.\n"
+   ]
+  ],
+  [
+   39,
+   40,
+   [
+    "复核历史研究请优先使用文中指定的版本。上方整理前快照只用于追溯本次更新。\n"
+   ]
+  ]
+ ],
+ "docs/reproduction.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   6,
+   7,
+   [
+    "Run the commands below at the repository root. They check the case splits and recompute statistics from [saved scores](../source_tables/). The manuscript artwork is separate.\n"
+   ]
+  ],
+  [
+   14,
+   15,
+   [
+    "Checks the presence of listed files, 250 public case identifiers, five non-overlapping outer test sets, each 150/50 executed inner split and 20 epoch-selection summaries. The release inventory is in [provenance/release_manifest.json](../provenance/release_manifest.json).\n"
+   ]
+  ],
+  [
+   22,
+   23,
+   [
+    "[configs/archived](../configs/archived) preserves the historical YAML files unchanged. Their `inner_folds: 4` records the number of generated inner splits, whereas [configs/paper_execution.json](../configs/paper_execution.json) records `outer_folds: 5` and `executed_inner_folds: [0]`. The `[0]` refers to the internal split used separately within every outer fold, not to a single evaluated outer fold. The exact case assignments and 20 epoch-selection summaries are retained in [source_tables/SGMF_UNet_Training_Partitions.csv](../source_tables/SGMF_UNet_Training_Partitions.csv) and [provenance/epoch_selection.json](../provenance/epoch_selection.json). The internal general-purpose orchestration script that iterated all candidate inner folds is not included as a reproduction entry point.\n"
+   ]
+  ],
+  [
+   32,
+   35,
+   [
+    "| [full_records.json](../source_tables/full_records.json) | Four-model descriptive bootstrap, primary paired Dice, 29 secondary paired comparisons and Holm signed-rank tests, patient-clustered small-component recall |\n",
+    "| [SGMF_UNet_Sequence_Removal_Metrics.csv](../source_tables/SGMF_UNet_Sequence_Removal_Metrics.csv) | Six reduced-subset post hoc lesion precision/recall/F1 paired effects and the full-versus-DWI symmetric F1 decomposition |\n",
+    "| [posthoc/component_patient_counts.csv](../source_tables/posthoc/component_patient_counts.csv) | Ten pooled component-count summaries |\n"
+   ]
+  ],
+  [
+   38,
+   39,
+   [
+    "Compare the generated files against the [reference outputs](../source_tables/expected/). The script writes [confirmatory_statistics.json](../source_tables/expected/confirmatory_statistics.json), [posthoc_paired_effects.json](../source_tables/expected/posthoc_paired_effects.json), `component_summary.json`, [f1_decomposition.json](../source_tables/expected/f1_decomposition.json) and `verification.json`. It does not overwrite frozen inputs or rerun predictions. It does not regenerate every manuscript table layout, figures, lesion-burden stratification or conditional surface-distance analysis.\n"
+   ]
+  ],
+  [
+   51,
+   52,
+   [
+    "[environment/recorded-requirements.txt](../environment/recorded-requirements.txt) preserves the supplementary code's recorded package pins. The retained training records report Python 3.11.15, PyTorch 2.13.0+cu130, MONAI 1.6.0 and CUDA build 13.0. These historical records are not a claim that the public-release checks ran in that environment.\n"
+   ]
+  ],
+  [
+   53,
+   54,
+   [
+    "The complete local release checks use Python 3.12.4, NumPy 2.5.2, SciPy 1.18.1, PyTorch 2.7.1+cpu and MONAI 1.5.2. [environment/verification-requirements.txt](../environment/verification-requirements.txt) records this separate environment. Frozen-score reproduction was also checked with NumPy 1.26.4 and SciPy 1.17.0. The model checks run on CPU. Reproducing saved-score statistics does not establish numerically identical GPU training in a different environment.\n"
+   ]
+  ]
+ ],
+ "docs/third-party-notices.md": [
+  [
+   6,
+   7,
+   [
+    "Project software and documentation are licensed under MIT, as stated in the root [LICENSE](../LICENSE). The model/evaluation/statistics component sources are taken from the authors' supplementary code; their original bytes and source hashes are recorded in [provenance/sources.json](../provenance/sources.json).\n"
+   ]
+  ]
+ ],
+ "pyproject.toml": [
+  [
+   6,
+   7,
+   [
+    "version = \"0.1.0\"\n"
+   ]
+  ],
+  [
+   18,
+   19,
+   []
+  ]
+ ],
+ "CITATION.cff": [
+  [
+   3,
+   5,
+   []
+  ],
+  [
+   6,
+   6,
+   [
+    "version: 0.1.0\n",
+    "date-released: 2026-12-08\n"
+   ]
+  ]
+ ],
+ "provenance/release_manifest.json": [
+  [
+   1,
+   2,
+   [
+    "  \"based_on_release\": \"v0.1.0\",\n",
+    "  \"scope\": \"Prepared layout with revised documentation and citation metadata\",\n"
+   ]
+  ],
+  [
+   7,
+   8,
+   [
+    "    \"CITATION.cff\": \"5538534be501a70a846b7c6368fa685dd7f9354fcf9de3ae6752c02a0f9397c4\",\n"
+   ]
+  ],
+  [
+   10,
+   12,
+   [
+    "    \"README.md\": \"556603f557476aa676f098caec5a2be3232966ecd6ca1190f302d864f547b1a1\",\n",
+    "    \"README.zh-CN.md\": \"0132708f443ae08cc3bc038fe70cd8061435010bf09ffbd5b7ffc89610fc9e76\",\n"
+   ]
+  ]
+ ]
+}
